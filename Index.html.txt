@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساعد صيدلية د. شريف شعبان</title>
+    <style>
+        :root {
+            --primary-color: #0d9488;
+            --primary-dark: #0f766e;
+            --bg-color: #f0fdfa;
+            --chat-bg: #ffffff;
+            --text-color: #1f2937;
+            --bot-msg-bg: #f3f4f6;
+            --user-msg-bg: #0d9488;
+            --emergency-bg: #fee2e2;
+            --emergency-border: #ef4444;
+            --emergency-text: #991b1b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: var(--text-color);
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 450px;
+            height: 100vh;
+            background: var(--chat-bg);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        @media (min-width: 451px) {
+            .chat-container {
+                height: 85vh;
+                border-radius: 16px;
+                overflow: hidden;
+            }
+        }
+
+        /* Header */
+        .chat-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 16px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .chat-header span {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: normal;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        /* Chat Body */
+        .chat-body {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            line-height: 1.5;
+            font-size: 0.95rem;
+            word-wrap: break-word;
+        }
+
+        .bot-message {
+            background-color: var(--bot-msg-bg);
+            align-self: flex-start;
+            border-bottom-right-radius: 4px;
+        }
+
+        .user-message {
+            background-color: var(--user-msg-bg);
+            color: white;
+            align-self: flex-end;
+            border-bottom-left-radius: 4px;
+        }
+
+        .emergency-message {
+            background-color: var(--emergency-bg);
+            border: 2px solid var(--emergency-border);
+            color: var(--emergency-text);
+            align-self: center;
+            max-width: 95%;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        /* Quick Replies */
+        .quick-replies {
+            padding: 8px 16px;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            background: #fff;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .quick-btn {
+            background-color: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .quick-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Chat Input */
+        .chat-input-area {
+            padding: 12px 16px;
+            background: #fff;
+            display: flex;
+            gap: 8px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 24px;
+            outline: none;
+            font-size: 0.95rem;
+            transition: border 0.2s;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .send-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .send-btn:hover {
+            background-color: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">
+        مساعد صيدلية د. شريف شعبان الرقمي
+        <span>استشارات الأدوية وتنظيم المواعيد الآمنة</span>
+    </div>
+
+    <div class="chat-body" id="chatBody">
+        <div class="message bot-message">
+            أهلاً بك في صيدلية د. شريف شعبان! 👋 أنا مساعدك الرقمي لتنظيم الأدوية.
+            <br><br>
+            اقدر أساعدك في معرفة مواعيد جرعاتك، الأعراض الجانبية الطبيعية، أو لو دواء ينفع يتعارض مع دواء تاني. 
+            <br><br>
+            <b>⚠️ تنبيه هام: أنا لا أقوم بالتشخيص الطبي ولا أعدل الجرعات.</b>
+        </div>
+    </div>
+
+    <!-- أزرار سريعة لتسهيل تجربة المريض -->
+    <div class="quick-replies">
+        <button class="quick-btn" onclick="sendQuickReply('عندي صداع وعايز أخد بنادول مع دواء الضغط Concor')">Concor مع Panadol؟</button>
+        <button class="quick-btn" onclick="sendQuickReply('عندي نغزة جامدة في صدري ومش قادر أتنفس')">حالة طارئة (تجربة)</button>
+        <button class="quick-btn" onclick="sendQuickReply('عايز أجهز الروشتة الشهرية بتاعتي')">تجهيز الروشتة 💊</button>
+    </div>
+
+    <div class="chat-input-area">
+        <input type="text" id="chatInput" class="chat-input" placeholder="اكتب سؤالك عن الدواء هنا..." onkeypress="handleKeyPress(event)">
+        <button class="send-btn" onclick="sendMessage()">إرسال</button>
+    </div>
+</div>
+
+<script>
+    const chatBody = document.getElementById('chatBody');
+    const chatInput = document.getElementById('chatInput');
+
+    function handleKeyPress(event) {
+        if (event.key === 'Enter') {
+            sendMessage();
+        }
+    }
+
+    function sendQuickReply(text) {
+        chatInput.value = text;
+        sendMessage();
+    }
+
+    function sendMessage() {
+        const text = chatInput.value.trim();
+        if (!text) return;
+
+        // إضافة رسالة المستخدم للشات
+        appendMessage(text, 'user-message');
+        chatInput.value = '';
+
+        // محاكاة تفكير الذكاء الاصطناعي (Delay بسيط)
+        setTimeout(() => {
+            processBotResponse(text);
+        }, 600);
+    }
+
+    function appendMessage(text, className) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${className}`;
+        messageDiv.innerHTML = text;
+        chatBody.appendChild(messageDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    // منطق الرد والـ Guardrails الآمنة
+    function processBotResponse(inputText) {
+        const query = inputText.toLowerCase();
+
+        // 1. تفعيل خط الدفاع والأمان (Guardrails الطارئة)
+        if (query.includes('وجع في الصدر') || query.includes('نغزة') || query.includes('مش قادر اتنفس') || query.includes('ضيق تنفس') || query.includes('نزيف')) {
+            const emergencyText = `
+                ⚠️ <b>حالة طارئة - من فضلك انتبه فوراً:</b><br>
+                الأعراض دي محتاجة تقييم طبي فوري وماتستحملش تأخير.<br><br>
+                <b>وقف أي حاجة بتعملها حالاً وكلم د. شريف في الصيدلية فوراً على رقمنا، أو تواصل مع طبيبك المعالج أو اطلب الإسعاف (123).</b>🎤
+            `;
+            appendMessage(emergencyText, 'emergency-message');
+            return;
+        }
+
+        // 2. معالجة الاستفسار عن التداخلات (Concor + Panadol)
+        if (query.includes('concor') && (query.includes('بنادول') || query.includes('panadol') || query.includes('صداع'))) {
+            const responseText = `
+                أهلاً بحضرتك، وألف سلامة عليك! 🌸<br><br>
+                اه ينفع عادي، دواء <b>Panadol (Paracetamol)</b> مفيش منه تعارض مباشر مع الـ <b>Concor</b> للضغط.<br><br>
+                <b>نصيحة الصيدلية:</b> لو الصداع ده مستمر معاك بقاله فترة أو معاه زغللة في العين، ياريت تقيس الضغط وتطمنا. وماتنساش الـ Concor بيتاخد بانتظام كل يوم في نفس الميعاد (يفضل الصبح).
+            `;
+            appendMessage(responseText, 'bot-message');
+            return;
+        }
+
+        // 3. طلبات إعادة ملء الروشتة (Refill)
+        if (query.includes('تجهيز') || query.includes('روشتة') || query.includes('دواء الشهر')) {
+            const responseText = `
+                من عيونا يا فندم! 💊<br><br>
+                ابعتلنا اسمك المسجل عندنا أو صورة الروشتة هنا، وهنجهزلك الأدوية فوراً في صيدلية د. شريف شعبان. <br><br>
+                تحب نجهزها وتعدي تاخدها، ولا نبعتهالك دليفري لحد البيت؟
+            `;
+            appendMessage(responseText, 'bot-message');
+            return;
+        }
+
+        // 4. الرد الافتراضي للاستفسارات العامة
+        const defaultText = `
+            وصل سؤالك يا فندم. عشان أجاوبك بدقة ومن غير أي خطأ، ياريت تكتبلي اسم الدواء بالظبط زي ما مكتوب على العلبة (يفضل بالإنجليزية).<br><br>
+            لو الاستفسار بخصوص (جرعة، تداخل مع دواء تاني، أو ميعاد الأكل)، هفيدك فوراً. لو أمر طارئ، يرجى الاتصال بالصيدلية مباشرة.
+        `;
+        appendMessage(defaultText, 'bot-message');
+    }
+</script>
+
+</body>
+</html>
